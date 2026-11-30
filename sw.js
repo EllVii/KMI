@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kmi-public-v2';
+const CACHE_NAME = 'kmi-public-v3';
 const CORE = [
   './',
   './index.html',
@@ -29,15 +29,16 @@ const NETWORK_ONLY_PATHS = [
   '/cpanel',
   '/staff',
   '/admin',
-  '/crm.html',
-  '/plans.html',
-  '/timeline.html',
-  '/give.html',
-  '/crypto-donations.html'
+  '/crm',
+  '/plans',
+  '/timeline',
+  '/brochure',
+  '/give',
+  '/crypto-donations'
 ];
 
 function isNetworkOnly(url) {
-  return NETWORK_ONLY_PATHS.some(path => url.pathname.includes(path));
+  return NETWORK_ONLY_PATHS.some(path => url.pathname.toLowerCase().includes(path));
 }
 
 self.addEventListener('install', event => {
@@ -51,7 +52,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => key.startsWith('kmi-public-') && key !== CACHE_NAME).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -74,7 +75,7 @@ self.addEventListener('fetch', event => {
     event.respondWith(
       fetch(request)
         .then(response => {
-          if (response.ok) {
+          if (response.ok && !/\b(?:private|no-store)\b/i.test(response.headers.get('Cache-Control') || '') && !isNetworkOnly(new URL(response.url || request.url))) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
           }
@@ -90,7 +91,7 @@ self.addEventListener('fetch', event => {
       caches.match(request).then(cached => {
         const network = fetch(request)
           .then(response => {
-            if (response.ok) {
+            if (response.ok && !/\b(?:private|no-store)\b/i.test(response.headers.get('Cache-Control') || '') && !isNetworkOnly(new URL(response.url || request.url))) {
               const copy = response.clone();
               caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
             }

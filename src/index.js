@@ -12,10 +12,10 @@ const PUBLIC_ORIGINS = new Set([
 ]);
 
 const PRIVATE_COMPATIBILITY_PATHS = new Set([
-  '/crm.html',
-  '/plans.html',
-  '/timeline.html',
-  '/brochure.html'
+  '/crm',
+  '/plans',
+  '/timeline',
+  '/brochure'
 ]);
 
 const BASE_SECURITY_HEADERS = {
@@ -80,7 +80,7 @@ async function secureAssetResponse(response, pathname) {
   const headers = new Headers(response.headers);
   Object.entries(BASE_SECURITY_HEADERS).forEach(([name, value]) => headers.set(name, value));
 
-  if (PRIVATE_COMPATIBILITY_PATHS.has(pathname)) {
+  if (PRIVATE_COMPATIBILITY_PATHS.has(pathname.replace(/\.html$/, '').replace(/\/$/, ''))) {
     headers.set('Cache-Control', 'no-store, private');
     headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
   }

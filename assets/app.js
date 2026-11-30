@@ -196,7 +196,7 @@ const seo = seoPages[page] || {
   schemaType: 'WebPage',
   index: false
 };
-const canonicalPath = seo.canonicalPath || seo.path;
+const canonicalPath = (seo.canonicalPath || seo.path).replace(/\.html$/, '');
 const canonicalUrl = `${siteUrl}${canonicalPath}`;
 const imageUrl = `${siteUrl}${seo.image}`;
 const robotsValue = seo.index
@@ -469,7 +469,7 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 
 
-const pwaBlockedPaths = ['/login', '/c-panel', '/cpanel', '/staff', '/admin', '/crm.html', '/plans.html', '/timeline.html'];
+const pwaBlockedPaths = ['/login', '/c-panel', '/cpanel', '/staff', '/admin', '/crm', '/plans', '/timeline', '/brochure', '/give', '/crypto-donations'];
 const canRegisterServiceWorker =
   'serviceWorker' in navigator &&
   window.isSecureContext &&
