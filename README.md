@@ -52,9 +52,7 @@ Public website changes must not silently alter those systems.
 
 ## Search and domain status
 
-The current repository still uses the GitHub Pages URLs in canonical tags, structured data, robots.txt, and sitemap.xml.
-
-`kingdommissionsglobal.org` is already referenced by the secure inquiry architecture, but the search-authoritative hostname should not be switched piecemeal. When the permanent custom-domain cutover is externally verified, update canonicals, sitemap, robots, structured data, social URLs, Search Console, redirects, app association, and backlink targets together.
+The official production hostname is `kingdommissionsglobal.org`, verified as the Cloudflare custom domain for the KMI Worker. Canonical tags, structured data, robots.txt, sitemap.xml and social metadata use this hostname. After deployment, verify the live public pages, submit the production sitemap in Search Console and review legacy redirects and backlink targets. Keep existing inquiry and donation integrations intact.
 
 ## Privacy and payments
 
