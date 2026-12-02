@@ -6,6 +6,18 @@
   let widgetId = null;
   const say = (message) => { status.textContent = message; };
   const validTopics = new Set(['Resource Guidance', 'Volunteer', 'Community Partnership', 'Education', 'General Inquiry']);
+  // Only fixed, non-sensitive receipt request types are accepted from the URL.
+  const receiptTemplates = new Map([
+    ['paperless', 'Donation receipt request: paperless delivery. Please contact me to verify my donation and confirm my delivery preference.'],
+    ['mailed', 'Donation receipt request: mailed paper copy. Please contact me to verify my donation and confirm my mailing address privately.'],
+    ['annual', 'Donation receipt request: annual donation review. Calendar year: ____. Please contact me to verify my giving records.'],
+    ['help', 'Donation receipt request: assistance with a confirmation or acknowledgment. Please contact me to verify my donation.']
+  ]);
+  const receiptTemplate = receiptTemplates.get(new URLSearchParams(location.search).get('receipt'));
+  if (receiptTemplate) {
+    form.elements.topic.value = 'General Inquiry';
+    form.elements.message.value = receiptTemplate;
+  }
   document.querySelectorAll('[data-inquiry-topic]').forEach((link) => {
     link.addEventListener('click', (event) => {
       const topic = link.dataset.inquiryTopic;

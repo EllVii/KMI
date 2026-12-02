@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kmi-public-v4';
+const CACHE_NAME = 'kmi-public-v5';
 const CORE = [
   './',
   './index.html',
@@ -34,6 +34,7 @@ const NETWORK_ONLY_PATHS = [
   '/timeline',
   '/brochure',
   '/give',
+  '/receipts',
   '/crypto-donations'
 ];
 
