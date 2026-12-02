@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://kingdommissionsglobal.org/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://kingdommissionsglobal.org/assets/media/home-hero-international-missions.webp</image:loc><image:title>Kingdom Missions International community and international outreach</image:title></image:image>
@@ -51,13 +51,13 @@
   </url>
   <url>
     <loc>https://kingdommissionsglobal.org/give</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kingdommissionsglobal.org/faq</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://kingdommissionsglobal.org/assets/media/fellowship-community-meal.webp</image:loc><image:title>Questions and answers about Kingdom Missions International</image:title></image:image>
