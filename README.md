@@ -71,3 +71,5 @@ Final claims involving 508(c)(1)(A), religious organization status, tax treatmen
 Built and maintained with technology support from Ell Vii's Automations.
 
 Website: https://ellviisautomations.com
+
+Zelle is retired as a public donation option. Retain historical Zelle gift records and receipt assistance; do not alter banking enrollment or past transactions.

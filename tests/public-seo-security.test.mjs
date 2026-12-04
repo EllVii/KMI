@@ -36,3 +36,8 @@ test('service worker excludes compatibility and donation routes in both URL form
   assert.match(html, /givebutter\.com\/support-mission-outreach-and-community-care-uq1gzf/);
   assert.match(html, /href="\/receipts"/);
 });
+
+test('retired Zelle checkout is absent but historical receipt assistance remains', () => {
+  assert.doesNotMatch(read('give.html'), /zelle/i);
+  assert.match(read('receipts.html'), /historical gifts made through Givebutter or Zelle/);
+});
