@@ -16,6 +16,20 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/webhooks/*", "/health"]
-  }
+    "run_worker_first": [
+      "/api/*",
+      "/webhooks/*",
+      "/health"
+    ]
+  },
+  "routes": [
+    {
+      "pattern": "kingdommissionsglobal.org",
+      "custom_domain": true
+    },
+    {
+      "pattern": "kingdommissions.international",
+      "custom_domain": true
+    }
+  ]
 }

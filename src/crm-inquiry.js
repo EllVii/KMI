@@ -1,6 +1,6 @@
 // Public inquiry bridge: validates Turnstile, forwards to the private CRM server-side only.
 // Mailto links stay available if configuration is incomplete or CRM is offline.
-const allowedHost=new Set(["kingdommissionsglobal.org","www.kingdommissionsglobal.org"]);
+const allowedHost=new Set(["kingdommissionsglobal.org","www.kingdommissionsglobal.org","kingdommissions.international"]);
 const txt=(v,n)=>typeof v==="string"?v.trim().slice(0,n):"";
 const reply=(v,status=200)=>Response.json(v,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 const ready=env=>Boolean(env.TURNSTILE_SITE_KEY&&env.TURNSTILE_SECRET_KEY&&env.KMI_CRM_URL&&env.KMI_CRM_INGEST_TOKEN);
@@ -24,7 +24,7 @@ export async function submit(request,env){
   const result=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body});
   verified=await result.json();
  }catch{return reply({error:"Verification is temporarily unavailable. Please try again."},503);}
- if(!verified.success||!allowedHost.has(verified.hostname))return reply({error:"Please complete the security verification again."},403);
+ if(!verified.success||verified.hostname!==new URL(request.url).hostname)return reply({error:"Please complete the security verification again."},403);
  const endpoint=new URL(env.KMI_CRM_URL);
  if(endpoint.protocol!=="https:"||endpoint.username||endpoint.password||endpoint.search||endpoint.hash||endpoint.pathname!=="/")return reply({error:"Inquiry routing is not available."},503);
  const ref=crypto.randomUUID();

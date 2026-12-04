@@ -52,7 +52,7 @@ Public website changes must not silently alter those systems.
 
 ## Search and domain status
 
-The official production hostname is `kingdommissionsglobal.org`, verified as the Cloudflare custom domain for the KMI Worker. Canonical tags, structured data, robots.txt, sitemap.xml and social metadata use this hostname. After deployment, verify the live public pages, submit the production sitemap in Search Console and review legacy redirects and backlink targets. Keep existing inquiry and donation integrations intact.
+The primary public domain is `kingdommissions.international`; `kingdommissionsglobal.org` remains a compatibility hostname on the same Worker. Preserve verified email senders, webhook URLs, CRM credentials and old hosts until migration acceptance. Public search metadata is being migrated to the new domain. Do not redirect legacy APIs or webhooks. Validate inquiry and donor paths before public redirects.
 
 ## Privacy and payments
 
