@@ -11,7 +11,7 @@ The site currently includes:
 - Faith-Based Education
 - Outreach and Fellowship
 - Ministry Areas
-- Giving through Givebutter
+- Giving through Zeffy (primary housing campaign) with a transitional general-outreach Givebutter link
 - Questions & Answers
 - Media & Partnerships
 - KMI Connect
@@ -57,7 +57,7 @@ The primary public domain is `kingdommissions.international`; `kingdommissionsgl
 ## Privacy and payments
 
 - Do not store card, bank, or cryptocurrency credentials in the KMI public site.
-- Givebutter handles approved online donation payment entry.
+- Zeffy handles primary housing donations. Givebutter remains a legacy general outreach campaign until a corresponding Zeffy campaign is available. Preserve the existing webhook and history until recurring gifts and records are reconciled.
 - The optional inquiry form may collect contact and message information for private follow-up when enabled.
 - See `privacy.html` for the current public data-flow explanation.
 - Do not submit highly sensitive or emergency information through the ordinary website inquiry form.
