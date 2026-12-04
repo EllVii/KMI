@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kmi-public-v5';
+const CACHE_NAME = 'kmi-public-v6';
 const CORE = [
   './',
   './index.html',
@@ -16,7 +16,8 @@ const CORE = [
   './assets/photos.css',
   './assets/app.js',
   './assets/chatbot.js',
-  './assets/logo.jpg?v=clean2'
+  './assets/logo.jpg?v=clean2',
+  './assets/kmi-favicon.webp'
 ];
 
 const NETWORK_ONLY_PATHS = [
