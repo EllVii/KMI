@@ -41,3 +41,5 @@ test('retired Zelle checkout is absent but historical receipt assistance remains
   assert.doesNotMatch(read('give.html'), /zelle/i);
   assert.match(read('receipts.html'), /historical gifts made through Givebutter or Zelle/);
 });
+
+ test('runtime metadata uses the same canonical origin as migrated HTML',()=>{const js=read('assets/app.js');assert.match(js,/const siteUrl = 'https:\/\/kingdommissions\.international';/);assert.doesNotMatch(js,/const siteUrl = 'https:\/\/kingdommissionsglobal\.org';/);});
