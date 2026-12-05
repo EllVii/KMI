@@ -8,7 +8,8 @@ import {
 const PUBLIC_ORIGINS = new Set([
   'https://ellvii.github.io',
   'https://kingdommissionsglobal.org',
-  'https://www.kingdommissionsglobal.org'
+  'https://www.kingdommissionsglobal.org',
+  'https://kingdommissions.international'
 ]);
 
 const PRIVATE_COMPATIBILITY_PATHS = new Set([

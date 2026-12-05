@@ -11,7 +11,7 @@ The site currently includes:
 - Faith-Based Education
 - Outreach and Fellowship
 - Ministry Areas
-- Giving through Givebutter
+- Giving through Zeffy (primary housing campaign) with a transitional general-outreach Givebutter link
 - Questions & Answers
 - Media & Partnerships
 - KMI Connect
@@ -52,12 +52,12 @@ Public website changes must not silently alter those systems.
 
 ## Search and domain status
 
-The official production hostname is `kingdommissionsglobal.org`, verified as the Cloudflare custom domain for the KMI Worker. Canonical tags, structured data, robots.txt, sitemap.xml and social metadata use this hostname. After deployment, verify the live public pages, submit the production sitemap in Search Console and review legacy redirects and backlink targets. Keep existing inquiry and donation integrations intact.
+The primary public domain is `kingdommissions.international`; `kingdommissionsglobal.org` remains a compatibility hostname on the same Worker. Preserve verified email senders, webhook URLs, CRM credentials and old hosts until migration acceptance. Public search metadata is being migrated to the new domain. Do not redirect legacy APIs or webhooks. Validate inquiry and donor paths before public redirects.
 
 ## Privacy and payments
 
 - Do not store card, bank, or cryptocurrency credentials in the KMI public site.
-- Givebutter handles approved online donation payment entry.
+- Zeffy handles primary housing donations. Givebutter remains a legacy general outreach campaign until a corresponding Zeffy campaign is available. Preserve the existing webhook and history until recurring gifts and records are reconciled.
 - The optional inquiry form may collect contact and message information for private follow-up when enabled.
 - See `privacy.html` for the current public data-flow explanation.
 - Do not submit highly sensitive or emergency information through the ordinary website inquiry form.
@@ -71,3 +71,5 @@ Final claims involving 508(c)(1)(A), religious organization status, tax treatmen
 Built and maintained with technology support from Ell Vii's Automations.
 
 Website: https://ellviisautomations.com
+
+Zelle is retired as a public donation option. Retain historical Zelle gift records and receipt assistance; do not alter banking enrollment or past transactions.
