@@ -4,6 +4,8 @@
 .assetsignore
 functions
 src
+# Development-only verification source must not be served as website content.
+tests/
 *.md
 wrangler.jsonc
 # Retain original master in GitHub but never upload this >25 MiB video
