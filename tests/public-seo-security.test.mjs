@@ -27,13 +27,15 @@ test('service worker excludes compatibility and donation routes in both URL form
   assert.equal(vm.runInContext('isNetworkOnly(new URL("https://kingdommissions.international/about"))',context),false);
 });
 
- test('KMI giving is primary and legacy outreach stays separate', () => {
+ test('Zeffy is the only public online giving provider and general outreach stays separate', () => {
   const html = read('give.html');
   assert.match(html, /href="#give-zeffy">Donate<\/a>/);
   assert.doesNotMatch(html, /<givebutter-widget|widgets\.givebutter\.com/);
   assert.match(html, /data-zeffy-embed/);
   assert.match(html, /href="#give-online">General Mission Outreach<\/a>/);
-  assert.match(html, /givebutter\.com\/support-mission-outreach-and-community-care-uq1gzf/);
+  assert.doesNotMatch(html, /givebutter|zelle/i);
+  assert.match(html, /embed\/thermometer\//);
+  assert.match(html, /href="connect.html#contact">Contact KMI about general giving/);
   assert.match(html, /href="\/receipts"/);
 });
 
