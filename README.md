@@ -11,7 +11,7 @@ The site currently includes:
 - Faith-Based Education
 - Outreach and Fellowship
 - Ministry Areas
-- Giving through Zeffy (primary housing campaign) with a transitional general-outreach Givebutter link
+- Giving through Zeffy (housing campaign); general-outreach gifts are directed to KMI for instructions until dedicated online fund options are configured
 - Questions & Answers
 - Media & Partnerships
 - KMI Connect
@@ -23,7 +23,7 @@ The site currently includes:
 - Static HTML/CSS/JavaScript public experience
 - Cloudflare Worker entry point in `src/index.js`
 - Static assets served through the Worker `ASSETS` binding
-- Givebutter donation widgets and webhook transport
+- Zeffy official donation form and thermometer; historical Givebutter webhook transport retained for reconciliation
 - Optional website-to-private-CRM inquiry bridge
 - Cloudflare Turnstile verification before enabled online inquiries are forwarded
 - Email fallback when the secure online inquiry path is unavailable
@@ -52,12 +52,12 @@ Public website changes must not silently alter those systems.
 
 ## Search and domain status
 
-The primary public domain is `kingdommissions.international`; `kingdommissionsglobal.org` remains a compatibility hostname on the same Worker. Preserve verified email senders, webhook URLs, CRM credentials and old hosts until migration acceptance. Public search metadata is being migrated to the new domain. Do not redirect legacy APIs or webhooks. Validate inquiry and donor paths before public redirects.
+The primary public domain is `kingdommissions.international`; `kingdommissionsglobal.org` remains a compatibility hostname on the same Worker. Preserve verified email senders, webhook URLs, CRM credentials and old hosts until migration acceptance. Public search metadata and the 13-page sitemap now use the new domain. Do not redirect legacy APIs or webhooks. Validate inquiry and donor paths before public redirects.
 
 ## Privacy and payments
 
 - Do not store card, bank, or cryptocurrency credentials in the KMI public site.
-- Zeffy handles primary housing donations. Givebutter remains a legacy general outreach campaign until a corresponding Zeffy campaign is available. Preserve the existing webhook and history until recurring gifts and records are reconciled.
+- Zeffy handles online housing donations. Givebutter and Zelle are no longer public checkout options on either hostname. Do not route general outreach gifts into a housing-specific campaign. Preserve existing provider webhook transport and historical records until recurring gifts and records are reconciled.
 - The optional inquiry form may collect contact and message information for private follow-up when enabled.
 - See `privacy.html` for the current public data-flow explanation.
 - Do not submit highly sensitive or emergency information through the ordinary website inquiry form.
@@ -73,3 +73,7 @@ Built and maintained with technology support from Ell Vii's Automations.
 Website: https://ellviisautomations.com
 
 Zelle is retired as a public donation option. Retain historical Zelle gift records and receipt assistance; do not alter banking enrollment or past transactions.
+
+## Public production monitoring
+
+The read-only `public-production-smoke.yml` workflow checks the live public sitemap, canonical metadata, Zeffy direct and embedded giving paths, fundraising thermometer, receipt link, legacy giving compatibility and standalone app runtime/staff crawler protection every six hours. It performs GET requests only; no login, donor data, form submission, payment or email. CRM access boundary monitoring remains in KMI-crm. Application search metadata migration is tracked separately in APP_FOR_KMI PR #21. Do not treat smoke tests as authenticated browser or payment acceptance.

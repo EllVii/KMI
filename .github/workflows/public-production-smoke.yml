@@ -1,0 +1,22 @@
+name: KMI public production smoke
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/public-production-smoke.yml'
+      - '.github/scripts/public-production-smoke.py'
+  schedule:
+    - cron: '47 */6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: kmi-public-production-smoke
+  cancel-in-progress: false
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify public website, giving paths and app health without writes
+        run: python3 .github/scripts/public-production-smoke.py
