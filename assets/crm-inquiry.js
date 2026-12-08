@@ -5,7 +5,7 @@
   let captchaToken = '';
   let widgetId = null;
   const say = (message) => { status.textContent = message; };
-  const validTopics = new Set(['Resource Guidance', 'Volunteer', 'Community Partnership', 'Education', 'General Inquiry']);
+  const validTopics = new Set(['Resource Guidance', 'Volunteer', 'Community Partnership', 'Education', 'General Inquiry', 'Donation Receipt Request']);
   // Only fixed, non-sensitive receipt request types are accepted from the URL.
   const receiptTemplates = new Map([
     ['paperless', 'Donation receipt request: paperless delivery. Please contact me to verify my identity and donation records using the contact information already on file and confirm my delivery preference.'],
@@ -15,7 +15,7 @@
   ]);
   const receiptTemplate = receiptTemplates.get(new URLSearchParams(location.search).get('receipt'));
   if (receiptTemplate) {
-    form.elements.topic.value = 'General Inquiry';
+    form.elements.topic.value = 'Donation Receipt Request';
     form.elements.message.value = receiptTemplate;
   }
   document.querySelectorAll('[data-inquiry-topic]').forEach((link) => {
