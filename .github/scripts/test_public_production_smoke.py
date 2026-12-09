@@ -2,7 +2,7 @@
 import importlib.util
 from pathlib import Path
 import unittest
-from unittest.mock import patch, Mock
+from unittest.mock import patch, MagicMock
 from urllib.error import HTTPError
 
 spec = importlib.util.spec_from_file_location("smoke", Path(__file__).with_name("public-production-smoke.py"))
@@ -24,7 +24,7 @@ class AccessBoundaryTests(unittest.TestCase):
         self.assertEqual(probe.call_count, 8)
 
     def test_401_is_accepted_without_reading_body(self):
-        opener = Mock()
+        opener = MagicMock()
         response = HTTPError("https://example.invalid/private", 401, "Unauthorized", {}, None)
         with patch.object(response, "read") as read, patch.object(smoke, "build_opener", return_value=opener):
             opener.open.side_effect = response
@@ -35,7 +35,7 @@ class AccessBoundaryTests(unittest.TestCase):
         self.assertIsNone(request.get_header("Authorization"))
 
     def test_success_is_a_failure_and_body_is_never_read(self):
-        opener = Mock()
+        opener = MagicMock()
         response = opener.open.return_value.__enter__.return_value
         response.status = 200
         with patch.object(smoke, "build_opener", return_value=opener):
