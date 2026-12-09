@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/public-production-smoke.yml'
       - '.github/scripts/public-production-smoke.py'
+      - '.github/scripts/test_public_production_smoke.py'
   schedule:
     - cron: '47 */6 * * *'
 permissions:
@@ -18,5 +19,7 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+      - name: Test the read-only monitor itself
+        run: python3 .github/scripts/test_public_production_smoke.py
       - name: Verify public website, giving paths and app health without writes
         run: python3 .github/scripts/public-production-smoke.py
