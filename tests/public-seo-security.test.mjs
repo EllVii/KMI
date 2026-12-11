@@ -90,3 +90,27 @@ test('homepage video is opt-in and public authority pages are linked in initial 
   assert.match(html, /href="media.html">Official ministry facts/);
   assert.match(html, /href="faq.html">Questions and answers/);
 });
+
+
+test('organic intent metadata is consistent in initial HTML and runtime; canonical routes stay intact',()=>{
+ const source=read('assets/app.js');
+ const start=source.indexOf('const seoPages ='),end=source.indexOf('const imageUrl =');
+ const mapping=[{"path":"index.html","key":"home","title":"Kingdom Missions International Las Vegas | Christian Ministry","desc":"Kingdom Missions International (KMI) in Las Vegas connects people with Christian community assistance, housing referrals, education, volunteering and outreach."},{"path":"about.html","key":"about","title":"About Kingdom Missions International Las Vegas | KMI","desc":"Meet the Las Vegas-based Kingdom Missions International, its servant leaders Marc and Helen, Christian mission, values and community outreach."},{"path":"resources.html","key":"resources","title":"Christian Community Assistance and Housing Referrals | Las Vegas KMI","desc":"Explore faith-based housing referrals in Las Vegas, food support, scholarships, biblical counseling and community resource guidance through KMI."},{"path":"outreach.html","key":"outreach","title":"Christian Outreach in Las Vegas and the Philippines | KMI","desc":"Explore Christian volunteer opportunities in Las Vegas, faith-based community partnerships and KMI mission outreach in the Philippines and beyond."},{"path":"connect.html","key":"connect","title":"Las Vegas Christian Volunteering and Community Partnerships | KMI","desc":"Request resource guidance, explore Christian volunteer opportunities in Las Vegas or discuss faith-based community partnerships with Kingdom Missions International."},{"path":"give.html","key":"give","title":"Housing Initiative for Homeless Veterans and Seniors | KMI","desc":"Support A Safe Haven of Hope, KMI's $1 million fundraising initiative for housing for seniors and homeless veterans. Explore the campaign and ways to give."},{"path":"media.html","key":"media","title":"Faith-Based Community Partnerships and Media | KMI Las Vegas","desc":"Official facts for Kingdom Missions International in Las Vegas, media inquiries, faith-based community partnerships and organization verification."},{"path":"faq.html","key":"faq","title":"Kingdom Missions International Las Vegas | Questions and Answers","desc":"Find answers about KMI Las Vegas, Christian community assistance, housing referrals, volunteering, Philippines outreach, partnerships and housing fundraising."}];
+ for(const p of mapping){
+  const context=vm.createContext({page:p.key,siteUrl:origin});
+  vm.runInContext(source.slice(start,end),context);
+  const html=read(p.path);
+  assert.equal(vm.runInContext('seo.title',context),p.title,p.path);
+  assert.equal(vm.runInContext('seo.description',context),p.desc,p.path);
+  const escape=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+  assert.ok(html.includes('<title>'+escape(p.title)+'</title>'),p.path);
+  assert.ok(html.includes('name="description" content="'+escape(p.desc)+'"'),p.path);
+  assert.equal(vm.runInContext('canonicalUrl',context),origin+(p.path==='index.html'?'/':'/'+p.path.replace('.html','')),p.path);
+  assert.equal(vm.runInContext('seo.index',context),true,p.path);
+ }
+ assert.match(read('resources.html'),/do not guarantee housing placement/);
+ assert.match(read('give.html'),/not an offer of currently available housing/);
+ assert.match(read('outreach.html'),/Christian Volunteer Opportunities in Las Vegas/);
+ assert.match(read('outreach.html'),/Christian outreach in the Philippines/);
+ assert.match(read('connect.html'),/Faith-Based Community Partnerships/);
+});

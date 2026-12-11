@@ -30,24 +30,24 @@ const assistantPages = new Set(['home', 'about', 'resources', 'edu', 'outreach',
 const seoPages = {
   home: {
     path: '/',
-    title: 'Christian Ministry & Community Resources in Las Vegas | KMI',
-    description: 'Kingdom Missions International is a Las Vegas-based Christian ministry providing community resources, education, food outreach, referrals, volunteer opportunities, giving, and international mission support.',
+    title: "Kingdom Missions International Las Vegas | Christian Ministry",
+    description: "Kingdom Missions International (KMI) in Las Vegas connects people with Christian community assistance, housing referrals, education, volunteering and outreach.",
     image: '/assets/media/home-hero-international-missions.webp',
     schemaType: 'WebPage',
     index: true
   },
   about: {
     path: '/about.html',
-    title: 'About KMI Las Vegas | Christian Mission, Leaders & Values',
-    description: 'Learn about Kingdom Missions International in Las Vegas, servant leaders Marc and Helen, KMI’s Christian mission, vision, beliefs, values, and community-service focus.',
+    title: "About Kingdom Missions International Las Vegas | KMI",
+    description: "Meet the Las Vegas-based Kingdom Missions International, its servant leaders Marc and Helen, Christian mission, values and community outreach.",
     image: '/assets/media/IMG_20261023_132922.png',
     schemaType: 'AboutPage',
     index: true
   },
   resources: {
     path: '/resources.html',
-    title: 'Las Vegas Community Resources & Faith-Based Referrals | KMI',
-    description: 'Explore KMI community resources and referrals for housing, food distribution, scholarships, life coaching, biblical counseling, education, and pathways toward stability.',
+    title: "Christian Community Assistance and Housing Referrals | Las Vegas KMI",
+    description: "Explore faith-based housing referrals in Las Vegas, food support, scholarships, biblical counseling and community resource guidance through KMI.",
     image: '/assets/media/ministry-food-packing.webp',
     schemaType: 'CollectionPage',
     index: true
@@ -62,8 +62,8 @@ const seoPages = {
   },
   outreach: {
     path: '/outreach.html',
-    title: 'Christian Outreach, Food Relief & Volunteer Opportunities | KMI',
-    description: 'See KMI Christian outreach through Las Vegas food relief, volunteer service, community partnerships, fellowship, teaching, Los Angeles outreach, and international missions.',
+    title: "Christian Outreach in Las Vegas and the Philippines | KMI",
+    description: "Explore Christian volunteer opportunities in Las Vegas, faith-based community partnerships and KMI mission outreach in the Philippines and beyond.",
     image: '/assets/media/gallery-youth-outreach.webp',
     schemaType: 'CollectionPage',
     index: true
@@ -86,8 +86,8 @@ const seoPages = {
   },
   give: {
     path: '/give.html',
-    title: 'Give to Kingdom Missions International | Support KMI',
-    description: 'Support Kingdom Missions International through approved online giving options, ministry partnerships, volunteer service, and future cryptocurrency giving.',
+    title: "Housing Initiative for Homeless Veterans and Seniors | KMI",
+    description: "Support A Safe Haven of Hope, KMI's $1 million fundraising initiative for housing for seniors and homeless veterans. Explore the campaign and ways to give.",
     image: '/assets/media/impact-food-relief-families.webp',
     schemaType: 'WebPage',
     index: true
@@ -103,24 +103,24 @@ const seoPages = {
   },
   connect: {
     path: '/connect.html',
-    title: 'Get Help, Volunteer or Partner With KMI | Contact KMI',
-    description: 'Connect with Kingdom Missions International to request community resource guidance, volunteer, form a ministry partnership, ask about education, giving, or contact KMI.',
+    title: "Las Vegas Christian Volunteering and Community Partnerships | KMI",
+    description: "Request resource guidance, explore Christian volunteer opportunities in Las Vegas or discuss faith-based community partnerships with Kingdom Missions International.",
     image: '/assets/media/fellowship-community-meal.webp',
     schemaType: 'ContactPage',
     index: true
   },
   faq: {
     path: '/faq.html',
-    title: 'KMI Questions & Answers | Kingdom Missions International Las Vegas',
-    description: 'Get direct answers about Kingdom Missions International, where KMI serves, community resources, education, volunteering, partnerships, giving, and how to contact KMI.',
+    title: "Kingdom Missions International Las Vegas | Questions and Answers",
+    description: "Find answers about KMI Las Vegas, Christian community assistance, housing referrals, volunteering, Philippines outreach, partnerships and housing fundraising.",
     image: '/assets/media/fellowship-community-meal.webp',
     schemaType: 'WebPage',
     index: true
   },
   media: {
     path: '/media.html',
-    title: 'Media & Partnerships | Kingdom Missions International',
-    description: 'Official KMI organization facts, media contact, partnership pathways, and accurate reference information for churches, nonprofits, businesses, educators, and community leaders.',
+    title: "Faith-Based Community Partnerships and Media | KMI Las Vegas",
+    description: "Official facts for Kingdom Missions International in Las Vegas, media inquiries, faith-based community partnerships and organization verification.",
     image: '/assets/media/gallery-mission-relationship.webp',
     schemaType: 'AboutPage',
     index: true
