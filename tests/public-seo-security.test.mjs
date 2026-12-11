@@ -77,7 +77,7 @@ test('inquiry feedback remains visible even when secure form is hidden', () => {
   const form = html.match(/<form id="kmi-inquiry-form"[\s\S]*?<\/form>/)[0];
   assert.doesNotMatch(form, /id="kmi-inquiry-status"/);
   assert.match(html, /<\/form>\s*<p id="kmi-inquiry-status" role="status" aria-live="polite">/);
-  assert.match(html, /mailto:info@KingdomMissionsGlobal\.org/);
+  assert.match(html, /mailto:info@kingdommissions\.international/);
   assert.match(read('assets/crm-inquiry.js'), /getElementById\('kmi-inquiry-status'\)/);
 });
 
