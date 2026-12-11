@@ -70,3 +70,23 @@ test('public receipt guidance keeps intended indexing and canonical after runtim
   assert.equal(vm.runInContext('canonicalUrl',context),origin + '/receipts');
   assert.match(read('receipts.html'), /name="robots" content="index,follow"/);
 });
+
+
+test('inquiry feedback remains visible even when secure form is hidden', () => {
+  const html = read('connect.html');
+  const form = html.match(/<form id="kmi-inquiry-form"[\s\S]*?<\/form>/)[0];
+  assert.doesNotMatch(form, /id="kmi-inquiry-status"/);
+  assert.match(html, /<\/form>\s*<p id="kmi-inquiry-status" role="status" aria-live="polite">/);
+  assert.match(html, /mailto:info@KingdomMissionsGlobal\.org/);
+  assert.match(read('assets/crm-inquiry.js'), /getElementById\('kmi-inquiry-status'\)/);
+});
+
+test('homepage video is opt-in and public authority pages are linked in initial HTML', () => {
+  const html = read('index.html');
+  const video = html.match(/<video\b[^>]*>/)[0];
+  assert.doesNotMatch(video, /\bautoplay\b/);
+  assert.match(video, /preload="none"/);
+  assert.match(video, /\bcontrols\b/);
+  assert.match(html, /href="media.html">Official ministry facts/);
+  assert.match(html, /href="faq.html">Questions and answers/);
+});
