@@ -19,7 +19,7 @@ test('canonical and social metadata use final public addresses', () => {
 test('service worker excludes compatibility and donation routes in both URL formats', () => {
   const context = vm.createContext({self:{addEventListener(){}},URL});
   vm.runInContext(read('sw.js'),context);
-  for (const p of ['crm','plans','timeline','brochure','give','crypto-donations']) {
+  for (const p of ['crm','plans','timeline','brochure','give','receipts','crypto-donations']) {
     for (const suffix of ['', '.html', '/']) {
       assert.equal(vm.runInContext('isNetworkOnly(new URL(' + JSON.stringify(origin + '/' + p + suffix) + '))',context),true,p+suffix);
     }
@@ -47,3 +47,26 @@ test('retired Zelle checkout is absent but historical receipt assistance remains
  test('runtime metadata uses the same canonical origin as migrated HTML',()=>{const js=read('assets/app.js');assert.match(js,/const siteUrl = 'https:\/\/kingdommissions\.international';/);assert.doesNotMatch(js,/const siteUrl = 'https:\/\/kingdommissionsglobal\.org';/);});
 
  test('deployment excludes development tests and build source',()=>{const ignore=read('.assetsignore').split(/\r?\n/);for(const name of ['.github','src','functions','tests/'])assert.ok(ignore.includes(name),name);});
+
+
+test('homepage exposes one crawlable organization graph without requiring JavaScript', () => {
+  const html = read('index.html');
+  const matches = [...html.matchAll(/<script type="application\/ld\+json" id="kmi-structured-data">([\s\S]*?)<\/script>/g)];
+  assert.equal(matches.length, 1);
+  const graph = JSON.parse(matches[0][1])['@graph'];
+  assert.equal(graph.find(n => n['@type'] === 'Organization').url, origin + '/');
+  assert.equal(graph.find(n => n['@type'] === 'WebSite').publisher['@id'], origin + '/#organization');
+  assert.match(read('assets/app.js'), /document\.querySelector\('#kmi-structured-data'\)/);
+});
+
+test('public receipt guidance keeps intended indexing and canonical after runtime metadata enhancement', () => {
+  const source = read('assets/app.js');
+  const start = source.indexOf('const seoPages =');
+  const end = source.indexOf('const imageUrl =');
+  assert.ok(start >= 0 && end > start);
+  const context = vm.createContext({page:'receipts',siteUrl:origin});
+  vm.runInContext(source.slice(start,end),context);
+  assert.equal(vm.runInContext('seo.index',context),true);
+  assert.equal(vm.runInContext('canonicalUrl',context),origin + '/receipts');
+  assert.match(read('receipts.html'), /name="robots" content="index,follow"/);
+});

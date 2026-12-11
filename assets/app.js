@@ -177,6 +177,14 @@ const seoPages = {
     index: false,
     follow: false
   },
+  receipts: {
+    path: '/receipts.html',
+    title: 'Donation Receipts & Donor Access | Kingdom Missions International',
+    description: 'Access Zeffy donor records, print donation confirmations, request paperless or mailed acknowledgments, and ask KMI about annual giving summaries.',
+    image: '/assets/media/home-hero-international-missions.webp',
+    schemaType: 'WebPage',
+    index: true
+  },
   crm: {
     path: '/crm.html',
     title: 'KMI CRM Dashboard',
