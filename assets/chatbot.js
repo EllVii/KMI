@@ -2,7 +2,7 @@
   if (window.__kmiSupportAssistantLoaded) return;
   window.__kmiSupportAssistantLoaded = true;
 
-  const email = 'info@kingdommissions.international';
+  const email = 'info@KingdomMissionsGlobal.org';
   const topics = {
     resources: {
       label: 'Get help or find resources',

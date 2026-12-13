@@ -77,7 +77,7 @@ test('inquiry feedback remains visible even when secure form is hidden', () => {
   const form = html.match(/<form id="kmi-inquiry-form"[\s\S]*?<\/form>/)[0];
   assert.doesNotMatch(form, /id="kmi-inquiry-status"/);
   assert.match(html, /<\/form>\s*<p id="kmi-inquiry-status" role="status" aria-live="polite">/);
-  assert.match(html, /mailto:info@kingdommissions\.international/);
+  assert.match(html, /mailto:info@KingdomMissionsGlobal\.org/);
   assert.match(read('assets/crm-inquiry.js'), /getElementById\('kmi-inquiry-status'\)/);
 });
 
@@ -113,4 +113,12 @@ test('organic intent metadata is consistent in initial HTML and runtime; canonic
  assert.match(read('outreach.html'),/Christian Volunteer Opportunities in Las Vegas/);
  assert.match(read('outreach.html'),/Christian outreach in the Philippines/);
  assert.match(read('connect.html'),/Faith-Based Community Partnerships/);
+});
+
+
+test('marketing release retains verified contact fallback and current giving privacy',()=>{
+  for (const p of ['about.html','assets/app.js','assets/chatbot.js','assets/crm-inquiry.js','connect.html','contact.html','crypto-donations.html','edu.html','faq.html','fellowship.html','give.html','index.html','media.html','outreach.html','privacy.html','receipts.html','resources.html']) {
+    assert.doesNotMatch(read(p), /info@kingdommissions\.international/i, p);
+  }
+  assert.match(read('privacy.html'), /Givebutter and Zelle are no longer offered as public checkout options/);
 });
