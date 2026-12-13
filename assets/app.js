@@ -501,3 +501,18 @@ document.querySelectorAll('img[data-fallback-src]').forEach((img) => {
     img.src = fallback;
   }, { once: true });
 });
+
+// KMI-owned accessibility label for the existing third-party checkout frame.
+// Do not alter Zeffy's content, payment settings, optional tip or iframe source.
+(function labelZeffyCheckout(){
+  const section=document.getElementById('give-zeffy');
+  if(!section)return;
+  const label=()=>{
+    for(const frame of section.querySelectorAll('iframe[allowpaymentrequest]')){
+      let url;try{url=new URL(frame.getAttribute('src')||'',window.location.href);}catch{continue;}
+      if(url.protocol==='https:'&&url.hostname==='www.zeffy.com'&&url.pathname.startsWith('/embed/donation-form/')&&!frame.getAttribute('title')?.trim())frame.setAttribute('title','Donation form powered by Zeffy');
+    }
+  };
+  label();
+  new MutationObserver(label).observe(section,{subtree:true,childList:true,attributes:true,attributeFilter:['src','title','allowpaymentrequest']});
+})();

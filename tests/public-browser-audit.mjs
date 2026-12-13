@@ -4,6 +4,15 @@ import {readFileSync,writeFileSync} from 'node:fs';
 const origin=new URL(process.env.KMI_AUDIT_ORIGIN);
 if(origin.protocol!=='https:'||!origin.hostname.endsWith('.workers.dev'))throw Error('Preview HTTPS origin required');
 const canon='https://kingdommissions.international';
+// A branch preview may still be building. Never certify a stale runtime.
+const expected=readFileSync(process.env.KMI_AUDIT_ASSET,'utf8');
+let matched=false;
+for(let attempt=0;attempt<12;attempt++){
+ try{const response=await fetch(new URL('/assets/app.js',origin),{cache:'no-store'});matched=response.ok&&await response.text()===expected;}catch{}
+ if(matched)break;
+ await new Promise(resolve=>setTimeout(resolve,5000));
+}
+if(!matched)throw Error('Preview app.js differs from checked-out candidate');
 const paths=[...readFileSync(process.env.KMI_SITEMAP,'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>new URL(x[1]).pathname);
 if(paths.length!==13||new Set(paths).size!==13)throw Error('Unexpected sitemap coverage');
 const profiles=[

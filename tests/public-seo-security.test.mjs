@@ -122,3 +122,15 @@ test('marketing release retains verified contact fallback and current giving pri
   }
   assert.match(read('privacy.html'), /Givebutter and Zelle are no longer offered as public checkout options/);
 });
+
+
+test('existing Zeffy checkout receives a name without replacing provider configuration',()=>{
+ const js=read('assets/app.js'),start=js.indexOf('(function labelZeffyCheckout()');
+ assert.ok(start>=0);const src=js.slice(start);
+ const frame=(src,title='')=>({attrs:{src,title},getAttribute(k){return this.attrs[k]??null;},setAttribute(k,v){this.attrs[k]=v;}});
+ const one=frame('https://www.zeffy.com/embed/donation-form/fixture'),two=frame('https://www.zeffy.com/embed/donation-form/fixture','Existing title'),other=frame('https://example.invalid/embed/donation-form/fixture');
+ const frames=[one,two,other],section={querySelectorAll:()=>frames};let callback;
+ vm.runInNewContext(src,{document:{getElementById:()=>section},window:{location:{href:'https://kingdommissions.international/give'}},URL,MutationObserver:class{constructor(cb){callback=cb;}observe(){}}});
+ assert.equal(one.attrs.title,'Donation form powered by Zeffy');assert.equal(two.attrs.title,'Existing title');assert.equal(other.attrs.title,'');
+ const later=frame('https://www.zeffy.com/embed/donation-form/later');frames.push(later);callback();assert.equal(later.attrs.title,'Donation form powered by Zeffy');assert.equal(later.attrs.src,'https://www.zeffy.com/embed/donation-form/later');
+});

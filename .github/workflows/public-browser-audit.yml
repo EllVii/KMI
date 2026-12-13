@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      KMI_AUDIT_ORIGIN: ${{ inputs.audit_origin || 'https://474c2d89-kmi.the-velasquez-law.workers.dev' }}
+      KMI_AUDIT_ORIGIN: ${{ inputs.audit_origin || 'https://maturity-marketing-cic-20261211-kmi.the-velasquez-law.workers.dev' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,6 +31,7 @@ jobs:
         run: |
           cp tests/public-browser-audit.mjs "$RUNNER_TEMP/kmi-browser-audit/audit.mjs"
           export KMI_SITEMAP="$GITHUB_WORKSPACE/sitemap.xml"
+          export KMI_AUDIT_ASSET="$GITHUB_WORKSPACE/assets/app.js"
           export KMI_AUDIT_REPORT="$RUNNER_TEMP/kmi-browser-report.json"
           node "$RUNNER_TEMP/kmi-browser-audit/audit.mjs"
       - name: Retain audit evidence
