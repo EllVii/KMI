@@ -1,0 +1,42 @@
+name: KMI public browser accessibility and performance acceptance
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      audit_origin:
+        description: 'Exact HTTPS Cloudflare preview origin'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  browser-audit:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'maturity/marketing-cic-20261211'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KMI_AUDIT_ORIGIN: ${{ inputs.audit_origin || 'https://474c2d89-kmi.the-velasquez-law.workers.dev' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated audit dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/kmi-browser-audit"
+          cd "$RUNNER_TEMP/kmi-browser-audit"
+          npm install --no-save --no-package-lock playwright@1.56.1 @axe-core/playwright@4.10.2
+          npx playwright install --with-deps chromium webkit
+      - name: Read-only preview audit
+        run: |
+          cp tests/public-browser-audit.mjs "$RUNNER_TEMP/kmi-browser-audit/audit.mjs"
+          export KMI_SITEMAP="$GITHUB_WORKSPACE/sitemap.xml"
+          export KMI_AUDIT_REPORT="$RUNNER_TEMP/kmi-browser-report.json"
+          node "$RUNNER_TEMP/kmi-browser-audit/audit.mjs"
+      - name: Retain audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kmi-public-browser-audit
+          path: ${{ runner.temp }}/kmi-browser-report.json
+          if-no-files-found: warn
