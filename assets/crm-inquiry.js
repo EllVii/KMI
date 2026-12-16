@@ -32,7 +32,7 @@
         if (message) setTimeout(() => message.focus({ preventScroll: true }), 250);
         say('You selected ' + topic + '. Complete the form to send your inquiry to KMI.');
       } else {
-        say('The online form is currently unavailable. Please email info@KingdomMissionsGlobal.org.');
+        say('The online form is currently unavailable. Please email info@kingdommissions.international.');
       }
     });
   });
