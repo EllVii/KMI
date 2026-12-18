@@ -15,7 +15,7 @@ export async function submit(request,env){
  if(!b||typeof b!=="object"||Array.isArray(b))return reply({error:"Invalid inquiry"},400);
  if(txt(b.website,80))return reply({ok:true,message:"Thank you for contacting KMI."},201);
  const name=txt(b.name,120),email=txt(b.email,254).toLowerCase(),topic=txt(b.topic,90),message=txt(b.message,1500),token=txt(b.turnstile_token,2048);
- if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!["Resource Guidance","Volunteer","Community Partnership","Education","General Inquiry"].includes(topic)||message.length<10||b.contact_consent!==true||!token)
+ if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!["Resource Guidance","Volunteer","Community Partnership","Education","General Inquiry","Donation Receipt Request"].includes(topic)||message.length<10||b.contact_consent!==true||!token)
   return reply({error:"Please complete the form and verification."},422);
  const body=new URLSearchParams({secret:env.TURNSTILE_SECRET_KEY,response:token});
  const ip=request.headers.get("CF-Connecting-IP");if(ip)body.set("remoteip",ip);
