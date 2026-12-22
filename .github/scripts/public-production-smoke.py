@@ -2,7 +2,8 @@
 import json
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
-from urllib.request import Request, urlopen
+from urllib.request import Request, urlopen, build_opener, HTTPRedirectHandler
+from urllib.error import HTTPError
 from xml.etree import ElementTree
 import sys
 import time
@@ -103,6 +104,37 @@ def app_health():
     page = Page(body)
     require(final.startswith(APP + "/") and "noindex" in (page.meta.get("robots", "") + headers.get("X-Robots-Tag", "")).lower(), "staff index protection missing")
 
+class NoAccessRedirect(HTTPRedirectHandler):
+    """An access check must see the original response, not a redirected login."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+def require_anonymous_denied(url):
+    # Never follow redirects, send credentials, or read a potentially private body.
+    opener = build_opener(NoAccessRedirect())
+    request = Request(url, headers={"User-Agent": "KMI-public-smoke/1.0"}, method="GET")
+    try:
+        with opener.open(request, timeout=10) as response:
+            status = response.status
+    except HTTPError as error:
+        status = error.code
+        error.close()
+    require(status == 401, "expected HTTP 401 from protected staff API")
+
+def app_access_boundaries():
+    failures = []
+    for host in (APP, "https://app.kingdommissionsglobal.org"):
+        for path in ("/api/cpanel/session", "/api/cpanel/summary",
+                     "/api/cpanel/intakes", "/api/cpanel/crm"):
+            try:
+                require_anonymous_denied(host + path)
+                print("PASS anonymous denial", host + path)
+            except Exception:
+                # Never print server content, exception URLs, or response headers.
+                print("FAIL anonymous denial", host + path)
+                failures.append(host + path)
+    require(not failures, "expected HTTP 401 from all eight protected staff API routes")
+
 def main():
     failed = []
     def run(label, fn):
@@ -120,6 +152,7 @@ def main():
         run("public " + path, lambda path=path: check_page(path))
     run("legacy donation compatibility", lambda: check_page("/give", LEGACY))
     run("app runtime and staff noindex", app_health)
+    run("both app hostnames deny anonymous staff API access", app_access_boundaries)
     if failed:
         sys.exit(1)
 
