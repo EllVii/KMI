@@ -47,3 +47,15 @@ test('retired Zelle checkout is absent but historical receipt assistance remains
  test('runtime metadata uses the same canonical origin as migrated HTML',()=>{const js=read('assets/app.js');assert.match(js,/const siteUrl = 'https:\/\/kingdommissions\.international';/);assert.doesNotMatch(js,/const siteUrl = 'https:\/\/kingdommissionsglobal\.org';/);});
 
  test('deployment excludes development tests and build source',()=>{const ignore=read('.assetsignore').split(/\r?\n/);for(const name of ['.github','src','functions','tests/'])assert.ok(ignore.includes(name),name);});
+
+
+test('Safe Haven of Hope public campaign target agrees with the verified Zeffy goal', () => {
+  const home = read('index.html');
+  const faq = read('faq.html');
+  const give = read('give.html');
+  assert.match(home, /KMI is raising \$250,000 toward/);
+  assert.match(home, /Fundraising goal: \$250,000/);
+  assert.match(faq, /\$250,000 fundraising campaign/);
+  assert.match(give, /Fundraising goal: <strong>\$250,000<\/strong>/);
+  for (const html of [home, faq, give]) assert.doesNotMatch(html, /\$1 million|\$1,000,000/);
+});
