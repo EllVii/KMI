@@ -44,6 +44,15 @@ test('retired Zelle checkout is absent but historical receipt assistance remains
   assert.match(read('receipts.html'), /historical gifts made through Givebutter or Zelle/);
 });
 
+test('public KMI contact paths use the primary email domain', () => {
+  const paths = ["about.html","assets/app.js","assets/chatbot.js","assets/crm-inquiry.js","connect.html","contact.html","crypto-donations.html","edu.html","faq.html","fellowship.html","give.html","index.html","media.html","outreach.html","privacy.html","receipts.html","resources.html"];
+  for (const path of paths) {
+    const source = read(path);
+    assert.doesNotMatch(source, /info@kingdommissionsglobal\.org/i, path);
+    assert.match(source, /info@kingdommissions\.international/i, path);
+  }
+});
+
  test('runtime metadata uses the same canonical origin as migrated HTML',()=>{const js=read('assets/app.js');assert.match(js,/const siteUrl = 'https:\/\/kingdommissions\.international';/);assert.doesNotMatch(js,/const siteUrl = 'https:\/\/kingdommissionsglobal\.org';/);});
 
  test('deployment excludes development tests and build source',()=>{const ignore=read('.assetsignore').split(/\r?\n/);for(const name of ['.github','src','functions','tests/'])assert.ok(ignore.includes(name),name);});
