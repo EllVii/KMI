@@ -87,7 +87,7 @@ const seoPages = {
   give: {
     path: '/give.html',
     title: "Housing Initiative for Homeless Veterans and Seniors | KMI",
-    description: "Support A Safe Haven of Hope, KMI's $1 million fundraising initiative for housing for seniors and homeless veterans. Explore the campaign and ways to give.",
+    description: "Support A Safe Haven of Hope, KMI's $250,000 fundraising initiative for housing for seniors and homeless veterans. Explore the campaign and ways to give.",
     image: '/assets/media/impact-food-relief-families.webp',
     schemaType: 'WebPage',
     index: true

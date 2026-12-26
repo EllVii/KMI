@@ -77,7 +77,7 @@ test('inquiry feedback remains visible even when secure form is hidden', () => {
   const form = html.match(/<form id="kmi-inquiry-form"[\s\S]*?<\/form>/)[0];
   assert.doesNotMatch(form, /id="kmi-inquiry-status"/);
   assert.match(html, /<\/form>\s*<p id="kmi-inquiry-status" role="status" aria-live="polite">/);
-  assert.match(html, /mailto:info@KingdomMissionsGlobal\.org/);
+  assert.match(html, /mailto:info@kingdommissions\.international/);
   assert.match(read('assets/crm-inquiry.js'), /getElementById\('kmi-inquiry-status'\)/);
 });
 
@@ -95,7 +95,7 @@ test('homepage video is opt-in and public authority pages are linked in initial 
 test('organic intent metadata is consistent in initial HTML and runtime; canonical routes stay intact',()=>{
  const source=read('assets/app.js');
  const start=source.indexOf('const seoPages ='),end=source.indexOf('const imageUrl =');
- const mapping=[{"path":"index.html","key":"home","title":"Kingdom Missions International Las Vegas | Christian Ministry","desc":"Kingdom Missions International (KMI) in Las Vegas connects people with Christian community assistance, housing referrals, education, volunteering and outreach."},{"path":"about.html","key":"about","title":"About Kingdom Missions International Las Vegas | KMI","desc":"Meet the Las Vegas-based Kingdom Missions International, its servant leaders Marc and Helen, Christian mission, values and community outreach."},{"path":"resources.html","key":"resources","title":"Christian Community Assistance and Housing Referrals | Las Vegas KMI","desc":"Explore faith-based housing referrals in Las Vegas, food support, scholarships, biblical counseling and community resource guidance through KMI."},{"path":"outreach.html","key":"outreach","title":"Christian Outreach in Las Vegas and the Philippines | KMI","desc":"Explore Christian volunteer opportunities in Las Vegas, faith-based community partnerships and KMI mission outreach in the Philippines and beyond."},{"path":"connect.html","key":"connect","title":"Las Vegas Christian Volunteering and Community Partnerships | KMI","desc":"Request resource guidance, explore Christian volunteer opportunities in Las Vegas or discuss faith-based community partnerships with Kingdom Missions International."},{"path":"give.html","key":"give","title":"Housing Initiative for Homeless Veterans and Seniors | KMI","desc":"Support A Safe Haven of Hope, KMI's $1 million fundraising initiative for housing for seniors and homeless veterans. Explore the campaign and ways to give."},{"path":"media.html","key":"media","title":"Faith-Based Community Partnerships and Media | KMI Las Vegas","desc":"Official facts for Kingdom Missions International in Las Vegas, media inquiries, faith-based community partnerships and organization verification."},{"path":"faq.html","key":"faq","title":"Kingdom Missions International Las Vegas | Questions and Answers","desc":"Find answers about KMI Las Vegas, Christian community assistance, housing referrals, volunteering, Philippines outreach, partnerships and housing fundraising."}];
+ const mapping=[{"path":"index.html","key":"home","title":"Kingdom Missions International Las Vegas | Christian Ministry","desc":"Kingdom Missions International (KMI) in Las Vegas connects people with Christian community assistance, housing referrals, education, volunteering and outreach."},{"path":"about.html","key":"about","title":"About Kingdom Missions International Las Vegas | KMI","desc":"Meet the Las Vegas-based Kingdom Missions International, its servant leaders Marc and Helen, Christian mission, values and community outreach."},{"path":"resources.html","key":"resources","title":"Christian Community Assistance and Housing Referrals | Las Vegas KMI","desc":"Explore faith-based housing referrals in Las Vegas, food support, scholarships, biblical counseling and community resource guidance through KMI."},{"path":"outreach.html","key":"outreach","title":"Christian Outreach in Las Vegas and the Philippines | KMI","desc":"Explore Christian volunteer opportunities in Las Vegas, faith-based community partnerships and KMI mission outreach in the Philippines and beyond."},{"path":"connect.html","key":"connect","title":"Las Vegas Christian Volunteering and Community Partnerships | KMI","desc":"Request resource guidance, explore Christian volunteer opportunities in Las Vegas or discuss faith-based community partnerships with Kingdom Missions International."},{"path":"give.html","key":"give","title":"Housing Initiative for Homeless Veterans and Seniors | KMI","desc":"Support A Safe Haven of Hope, KMI's $250,000 fundraising initiative for housing for seniors and homeless veterans. Explore the campaign and ways to give."},{"path":"media.html","key":"media","title":"Faith-Based Community Partnerships and Media | KMI Las Vegas","desc":"Official facts for Kingdom Missions International in Las Vegas, media inquiries, faith-based community partnerships and organization verification."},{"path":"faq.html","key":"faq","title":"Kingdom Missions International Las Vegas | Questions and Answers","desc":"Find answers about KMI Las Vegas, Christian community assistance, housing referrals, volunteering, Philippines outreach, partnerships and housing fundraising."}];
  for(const p of mapping){
   const context=vm.createContext({page:p.key,siteUrl:origin});
   vm.runInContext(source.slice(start,end),context);
@@ -117,8 +117,13 @@ test('organic intent metadata is consistent in initial HTML and runtime; canonic
 
 
 test('marketing release retains verified contact fallback and current giving privacy',()=>{
-  for (const p of ['about.html','assets/app.js','assets/chatbot.js','assets/crm-inquiry.js','connect.html','contact.html','crypto-donations.html','edu.html','faq.html','fellowship.html','give.html','index.html','media.html','outreach.html','privacy.html','receipts.html','resources.html']) {
+  for (const p of ['about.html','assets/app.js','assets/chatbot.js','assets/crm-inquiry.js','contact.html','crypto-donations.html','edu.html','faq.html','fellowship.html','give.html','index.html','media.html','outreach.html','privacy.html','resources.html']) {
     assert.doesNotMatch(read(p), /info@kingdommissions\.international/i, p);
+  }
+  for (const p of ['connect.html','receipts.html']) {
+    const html = read(p);
+    assert.match(html, /mailto:info@kingdommissions\.international/i, p);
+    assert.doesNotMatch(html, /info@kingdommissionsglobal\.org/i, p);
   }
   assert.match(read('privacy.html'), /Givebutter and Zelle are no longer offered as public checkout options/);
 });
@@ -133,4 +138,18 @@ test('existing Zeffy checkout receives a name without replacing provider configu
  vm.runInNewContext(src,{document:{getElementById:()=>section},window:{location:{href:'https://kingdommissions.international/give'}},URL,MutationObserver:class{constructor(cb){callback=cb;}observe(){}}});
  assert.equal(one.attrs.title,'Donation form powered by Zeffy');assert.equal(two.attrs.title,'Existing title');assert.equal(other.attrs.title,'');
  const later=frame('https://www.zeffy.com/embed/donation-form/later');frames.push(later);callback();assert.equal(later.attrs.title,'Donation form powered by Zeffy');assert.equal(later.attrs.src,'https://www.zeffy.com/embed/donation-form/later');
+});
+
+
+test('Safe Haven of Hope campaign target agrees across visible copy and SEO metadata', () => {
+  const home = read('index.html'), faq = read('faq.html'), give = read('give.html');
+  assert.match(home, /KMI is raising \$250,000 toward/);
+  assert.match(home, /Fundraising goal: \$250,000/);
+  assert.match(faq, /\$250,000 fundraising campaign/);
+  assert.match(give, /Fundraising goal: <strong>\$250,000<\/strong>/);
+  for (const source of [home, faq, give, read('assets/app.js')]) assert.doesNotMatch(source, /\$1 million|\$1,000,000/);
+  for (const key of ['name="description"','property="og:description"','name="twitter:description"']) {
+    const tag = give.split('\n').find(line => line.includes(key));
+    assert.ok(tag?.includes('$250,000'), key);
+  }
 });

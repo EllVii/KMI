@@ -28,3 +28,7 @@ Seven approved search themes mapped to existing canonical pages: brand different
 
 ## 2026-12-12 release boundary
 Reconciled the independently accepted donation-privacy paragraph from PR #27. Separate inbound email migration from organic search/CIC improvements: retain the existing production contact mailbox in visible text, schema, chatbot and fallback links until the new public address has end-to-end recipient confirmation. The new forwarding rule is configured and one labelled test was sent; no receipt confirmation yet. Do not treat DNS/routing as delivery. Existing website canonicals remain on the international domain. Source integration still requires exact-head CI, preview acceptance and independent review.
+
+
+## 2026-12-26 reconciliation
+Reconcile current main (including the approved About caption, $250,000 Giving page and Connect/Receipts fallbacks) and campaign correction PR #32 into this draft. Website copy and static, social and runtime SEO metadata must use the verified $250,000 goal; broader email migration stays separately gated in PR #28. Preserve the two main-branch contact pages verbatim where they do not overlap the inquiry accessibility fix; retain legacy compatibility guidance elsewhere until recipient confirmation. No financial, auth, backend, provider or service-worker changes; no production release. Targeted checks only; independent approval and browser/production verification remain required.
