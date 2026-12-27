@@ -1,5 +1,7 @@
 """Read-only public KMI production smoke. No payments, login, forms or private data."""
 import json
+import os
+from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
@@ -66,6 +68,20 @@ def require(value, message):
     if not value:
         raise ValueError(message)
 
+def check_giving(page, body, final, *, deployed_before_merge=False):
+    links = [urljoin(final, a) for a in page.links]
+    require(Zeffy in links and page.embed, "missing Zeffy direct or embedded donation path")
+    progress = Zeffy.replace("/donation-form/", "/embed/thermometer/")
+    if deployed_before_merge and progress in page.frames:
+        # This GET is against production while the pull request is still unpublished.
+        print("INFO pre-merge production still serves the original Zeffy thermometer")
+    else:
+        require(progress in links and "View live fundraising progress on Zeffy" in body, "missing Zeffy progress link")
+        require(not any("/embed/thermometer/" in x for x in page.frames), "unnamed progress widget reintroduced")
+    require(Zeffy.replace("/donation-form/", "/embed/donation-form/") in page.frames, "missing checkout fallback")
+    require(not any((urlparse(x).hostname or "").lower().endswith(("givebutter.com", "zellepay.com")) for x in links), "retired checkout linked")
+    require(any(urlparse(x).path == "/receipts" for x in links), "missing receipt help link")
+
 def check_page(path, origin=PRIMARY):
     final, body, headers = get(origin + path)
     page = Page(body)
@@ -76,14 +92,11 @@ def check_page(path, origin=PRIMARY):
     require(page.meta.get("og:title", "").strip() and page.meta.get("og:url") == expected, "social metadata mismatch")
     require("noindex" not in (page.meta.get("robots", "") + headers.get("X-Robots-Tag", "")).lower(), "public page noindexed")
     if path == "/give":
-        links = [urljoin(final, a) for a in page.links]
-        require(Zeffy in links and page.embed, "missing Zeffy direct or embedded donation path")
-        progress = Zeffy.replace("/donation-form/", "/embed/thermometer/")
-        require(progress in links and "View live fundraising progress on Zeffy" in body, "missing Zeffy progress link")
-        require(not any("/embed/thermometer/" in x for x in page.frames), "unnamed progress widget reintroduced")
-        require(Zeffy.replace("/donation-form/", "/embed/donation-form/") in page.frames, "missing checkout fallback")
-        require(not any((urlparse(x).hostname or "").lower().endswith(("givebutter.com", "zellepay.com")) for x in links), "retired checkout linked")
-        require(any(urlparse(x).path == "/receipts" for x in links), "missing receipt help link")
+        check_giving(page, body, final, deployed_before_merge=os.getenv("GITHUB_EVENT_NAME") == "pull_request")
+
+def check_candidate_giving():
+    body = (Path(__file__).resolve().parents[2] / "give.html").read_text(encoding="utf-8")
+    check_giving(Page(body), body, PRIMARY + "/give")
 
 def sitemap():
     final, body, _ = get(PRIMARY + "/sitemap.xml")
@@ -118,6 +131,7 @@ def main():
             print("FAIL", label, str(e) if type(e) is ValueError else type(e).__name__)
             failed.append(label)
             return None
+    run("checked-out giving page", check_candidate_giving)
     paths = run("primary sitemap and robots", sitemap) or sorted(REQUIRED)
     for path in paths:
         run("public " + path, lambda path=path: check_page(path))
