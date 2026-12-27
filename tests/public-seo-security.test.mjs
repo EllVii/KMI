@@ -116,10 +116,16 @@ test('organic intent metadata is consistent in initial HTML and runtime; canonic
 });
 
 
-test('marketing release retains verified contact fallback and current giving privacy',()=>{
-  for (const p of ['about.html','assets/app.js','assets/chatbot.js','assets/crm-inquiry.js','contact.html','crypto-donations.html','edu.html','faq.html','fellowship.html','give.html','index.html','media.html','outreach.html','privacy.html','resources.html']) {
-    assert.doesNotMatch(read(p), /info@kingdommissions\.international/i, p);
+test('public KMI contact paths use the primary email domain', () => {
+  const paths = ["about.html","assets/app.js","assets/chatbot.js","assets/crm-inquiry.js","connect.html","contact.html","crypto-donations.html","edu.html","faq.html","fellowship.html","give.html","index.html","media.html","outreach.html","privacy.html","receipts.html","resources.html"];
+  for (const path of paths) {
+    const source = read(path);
+    assert.doesNotMatch(source, /info@kingdommissionsglobal\.org/i, path);
+    assert.match(source, /info@kingdommissions\.international/i, path);
   }
+});
+
+test('connect and receipt email fallbacks remain linked and giving privacy stays current',()=>{
   for (const p of ['connect.html','receipts.html']) {
     const html = read(p);
     assert.match(html, /mailto:info@kingdommissions\.international/i, p);
