@@ -23,7 +23,7 @@ The site currently includes:
 - Static HTML/CSS/JavaScript public experience
 - Cloudflare Worker entry point in `src/index.js`
 - Static assets served through the Worker `ASSETS` binding
-- Zeffy official donation form and thermometer; historical Givebutter webhook transport retained for reconciliation
+- Zeffy donation form and a labeled link to its live fundraising thermometer. The historical Givebutter webhook remains available for reconciliation.
 - Optional website-to-private-CRM inquiry bridge
 - Cloudflare Turnstile verification before enabled online inquiries are forwarded
 - Email fallback when the secure online inquiry path is unavailable
@@ -76,4 +76,4 @@ Zelle is retired as a public donation option. Retain historical Zelle gift recor
 
 ## Public production monitoring
 
-The read-only `public-production-smoke.yml` workflow checks the live public sitemap, canonical metadata, Zeffy direct and embedded giving paths, fundraising thermometer, receipt link, legacy giving compatibility and standalone app runtime/staff crawler protection every six hours. It performs GET requests only; no login, donor data, form submission, payment or email. CRM access boundary monitoring remains in KMI-crm. Application search metadata migration is tracked separately in APP_FOR_KMI PR #21. Do not treat smoke tests as authenticated browser or payment acceptance.
+The read-only `public-production-smoke.yml` workflow checks the live public sitemap, canonical metadata, Zeffy direct and embedded giving paths, live fundraising progress link, receipt link, legacy giving compatibility and standalone app runtime/staff crawler protection every six hours. It performs GET requests only; no login, donor data, form submission, payment or email. CRM access boundary monitoring remains in KMI-crm. Application search metadata migration is tracked separately in APP_FOR_KMI PR #21. Do not treat smoke tests as authenticated browser or payment acceptance.
