@@ -78,7 +78,10 @@ def check_page(path, origin=PRIMARY):
     if path == "/give":
         links = [urljoin(final, a) for a in page.links]
         require(Zeffy in links and page.embed, "missing Zeffy direct or embedded donation path")
-        require(any("https://www.zeffy.com/embed/thermometer/" in x for x in page.frames), "missing Zeffy goal")
+        progress = Zeffy.replace("/donation-form/", "/embed/thermometer/")
+        require(progress in links and "View live fundraising progress on Zeffy" in body, "missing Zeffy progress link")
+        require(not any("/embed/thermometer/" in x for x in page.frames), "unnamed progress widget reintroduced")
+        require(Zeffy.replace("/donation-form/", "/embed/donation-form/") in page.frames, "missing checkout fallback")
         require(not any((urlparse(x).hostname or "").lower().endswith(("givebutter.com", "zellepay.com")) for x in links), "retired checkout linked")
         require(any(urlparse(x).path == "/receipts" for x in links), "missing receipt help link")
 

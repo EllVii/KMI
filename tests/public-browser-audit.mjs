@@ -8,11 +8,15 @@ const canon='https://kingdommissions.international';
 const expected=readFileSync(process.env.KMI_AUDIT_ASSET,'utf8');
 let matched=false;
 for(let attempt=0;attempt<12;attempt++){
- try{const response=await fetch(new URL('/assets/app.js',origin),{cache:'no-store'});matched=response.ok&&await response.text()===expected;}catch{}
+ try{
+   const [script,giving]=await Promise.all(['/assets/app.js','/give'].map(path=>fetch(new URL(path,origin),{cache:'no-store',redirect:'error'})));
+   const html=await giving.text();
+   matched=script.ok&&giving.ok&&await script.text()===expected&&html.includes('>View live fundraising progress on Zeffy</a>')&&!/<iframe[^>]*\/embed\/thermometer\//i.test(html);
+ }catch{}
  if(matched)break;
  await new Promise(resolve=>setTimeout(resolve,5000));
 }
-if(!matched)throw Error('Preview app.js differs from checked-out candidate');
+if(!matched)throw Error('Preview app.js or giving page does not match the candidate');
 const paths=[...readFileSync(process.env.KMI_SITEMAP,'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>new URL(x[1]).pathname);
 if(paths.length!==13||new Set(paths).size!==13)throw Error('Unexpected sitemap coverage');
 const profiles=[

@@ -153,3 +153,15 @@ test('Safe Haven of Hope campaign target agrees across visible copy and SEO meta
     assert.ok(tag?.includes('$250,000'), key);
   }
 });
+
+test('fundraising progress remains keyboard-accessible without embedding the unnamed vendor progressbar',()=>{
+  const html=read('give.html');
+  const slug='a-safe-haven-of-hope-housing-for-seniors-and-homeless-veterans';
+  const progress='https://www.zeffy.com/embed/thermometer/'+slug;
+  assert.doesNotMatch(html, /<iframe\b[^>]*\/embed\/thermometer\//i);
+  assert.ok(html.includes('href="'+progress+'">View live fundraising progress on Zeffy</a>'));
+  assert.ok(html.includes('data-form-url="/embed/donation-form/'+slug+'"'));
+  assert.ok(html.includes('href="https://www.zeffy.com/donation-form/'+slug+'"'));
+  assert.ok(html.includes('data-zeffy-embed-src=\'https://www.zeffy.com/embed/donation-form/'+slug+'\''));
+  assert.doesNotMatch(html, /Follow campaign progress below/i);
+});
