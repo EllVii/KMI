@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kmi-public-v6';
+const CACHE_NAME = 'kmi-public-v7';
 const CORE = [
   './',
   './index.html',
