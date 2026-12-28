@@ -21,9 +21,9 @@ const scriptures = {
 
 const page = document.body.dataset.page || 'home';
 const siteUrl = 'https://kingdommissions.international';
-const organizationName = 'Kingdom Missions International';
+const organizationName = 'Kingdom Missions International Overseer & His Successors A Corporation Sole';
 const organizationEmail = 'info@kingdommissions.international';
-const legalName = 'Kingdom Missions Intnl Overseer & His Successors A Corporation Sole';
+const legalName = 'Kingdom Missions International Overseer & His Successors A Corporation Sole';
 const enhancedPages = new Set(['home', 'about', 'resources', 'edu', 'outreach', 'fellowship', 'ministries', 'give', 'crypto', 'connect', 'faq', 'support', 'contact', 'media', 'privacy']);
 const assistantPages = new Set(['home', 'about', 'resources', 'edu', 'outreach', 'fellowship', 'ministries', 'give', 'connect', 'faq', 'media']);
 
@@ -31,7 +31,7 @@ const seoPages = {
   home: {
     path: '/',
     title: 'Christian Ministry & Community Resources in Las Vegas | KMI',
-    description: 'Kingdom Missions International is a Las Vegas-based Christian ministry providing community resources, education, food outreach, referrals, volunteer opportunities, giving, and international mission support.',
+    description: 'Kingdom Missions International Overseer & His Successors A Corporation Sole is a Las Vegas-based Christian ministry providing community resources, education, food outreach, referrals, volunteer opportunities, giving, and international mission support.',
     image: '/assets/media/home-hero-international-missions.webp',
     schemaType: 'WebPage',
     index: true
@@ -39,7 +39,7 @@ const seoPages = {
   about: {
     path: '/about.html',
     title: 'About KMI Las Vegas | Christian Mission, Leaders & Values',
-    description: 'Learn about Kingdom Missions International in Las Vegas, servant leaders Marc and Helen, KMI’s Christian mission, vision, beliefs, values, and community-service focus.',
+    description: 'Learn about Kingdom Missions International Overseer & His Successors A Corporation Sole in Las Vegas, servant leaders Marc and Helen, KMI’s Christian mission, vision, beliefs, values, and community-service focus.',
     image: '/assets/media/IMG_20261023_132922.png',
     schemaType: 'AboutPage',
     index: true
@@ -70,8 +70,8 @@ const seoPages = {
   },
   fellowship: {
     path: '/fellowship.html',
-    title: 'KMI Fellowship & Community Gatherings | Kingdom Missions International',
-    description: 'Explore Christian fellowship, community gatherings, shared faith, and the relationships that strengthen Kingdom Missions International’s mission.',
+    title: 'KMI Fellowship & Community Gatherings | Kingdom Missions International Overseer & His Successors A Corporation Sole',
+    description: 'Explore Christian fellowship, community gatherings, shared faith, and the relationships that strengthen Kingdom Missions International Overseer & His Successors A Corporation Sole’s mission.',
     image: '/assets/media/file_000000000fd081f8a8f6095179c18f50.jpg',
     schemaType: 'CollectionPage',
     index: true
@@ -79,15 +79,15 @@ const seoPages = {
   ministries: {
     path: '/ministry-areas.html',
     title: 'KMI Ministry Areas | Family, Resources, Education & Outreach',
-    description: 'Explore Kingdom Missions International ministry areas for families, biblical support, community resources, food outreach, education, scholarships, and service opportunities.',
+    description: 'Explore Kingdom Missions International Overseer & His Successors A Corporation Sole ministry areas for families, biblical support, community resources, food outreach, education, scholarships, and service opportunities.',
     image: '/assets/media/fellowship-community-meal.webp',
     schemaType: 'CollectionPage',
     index: true
   },
   give: {
     path: '/give.html',
-    title: 'Give to Kingdom Missions International | Support KMI',
-    description: 'Support Kingdom Missions International through approved online giving options, ministry partnerships, volunteer service, and future cryptocurrency giving.',
+    title: 'Give to Kingdom Missions International Overseer & His Successors A Corporation Sole | Support KMI',
+    description: 'Support Kingdom Missions International Overseer & His Successors A Corporation Sole through approved online giving options, ministry partnerships, volunteer service, and future cryptocurrency giving.',
     image: '/assets/media/impact-food-relief-families.webp',
     schemaType: 'WebPage',
     index: true
@@ -95,7 +95,7 @@ const seoPages = {
   crypto: {
     path: '/crypto-donations.html',
     canonicalPath: '/give.html',
-    title: 'Cryptocurrency Giving | Kingdom Missions International',
+    title: 'Cryptocurrency Giving | Kingdom Missions International Overseer & His Successors A Corporation Sole',
     description: 'Information about KMI cryptocurrency giving through an approved third-party charitable donation provider.',
     image: '/assets/media/impact-food-relief-families.webp',
     schemaType: 'WebPage',
@@ -104,22 +104,22 @@ const seoPages = {
   connect: {
     path: '/connect.html',
     title: 'Get Help, Volunteer or Partner With KMI | Contact KMI',
-    description: 'Connect with Kingdom Missions International to request community resource guidance, volunteer, form a ministry partnership, ask about education, giving, or contact KMI.',
+    description: 'Connect with Kingdom Missions International Overseer & His Successors A Corporation Sole to request community resource guidance, volunteer, form a ministry partnership, ask about education, giving, or contact KMI.',
     image: '/assets/media/fellowship-community-meal.webp',
     schemaType: 'ContactPage',
     index: true
   },
   faq: {
     path: '/faq.html',
-    title: 'KMI Questions & Answers | Kingdom Missions International Las Vegas',
-    description: 'Get direct answers about Kingdom Missions International, where KMI serves, community resources, education, volunteering, partnerships, giving, and how to contact KMI.',
+    title: 'KMI Questions & Answers | Kingdom Missions International Overseer & His Successors A Corporation Sole Las Vegas',
+    description: 'Get direct answers about Kingdom Missions International Overseer & His Successors A Corporation Sole, where KMI serves, community resources, education, volunteering, partnerships, giving, and how to contact KMI.',
     image: '/assets/media/fellowship-community-meal.webp',
     schemaType: 'WebPage',
     index: true
   },
   media: {
     path: '/media.html',
-    title: 'Media & Partnerships | Kingdom Missions International',
+    title: 'Media & Partnerships | Kingdom Missions International Overseer & His Successors A Corporation Sole',
     description: 'Official KMI organization facts, media contact, partnership pathways, and accurate reference information for churches, nonprofits, businesses, educators, and community leaders.',
     image: '/assets/media/gallery-mission-relationship.webp',
     schemaType: 'AboutPage',
@@ -127,7 +127,7 @@ const seoPages = {
   },
   privacy: {
     path: '/privacy.html',
-    title: 'Website Privacy | Kingdom Missions International',
+    title: 'Website Privacy | Kingdom Missions International Overseer & His Successors A Corporation Sole',
     description: 'Learn how the KMI public website handles online inquiries, email contact, Cloudflare Turnstile verification, private CRM follow-up, third-party donation processing, and website infrastructure data.',
     image: '/assets/media/home-hero-international-missions.webp',
     schemaType: 'WebPage',
@@ -136,7 +136,7 @@ const seoPages = {
   support: {
     path: '/get-support.html',
     canonicalPath: '/connect.html',
-    title: 'Get Support | Kingdom Missions International',
+    title: 'Get Support | Kingdom Missions International Overseer & His Successors A Corporation Sole',
     description: 'Use KMI Connect to request resource guidance or ministry support.',
     image: '/assets/media/ministry-food-packing.webp',
     schemaType: 'WebPage',
@@ -145,7 +145,7 @@ const seoPages = {
   contact: {
     path: '/contact.html',
     canonicalPath: '/connect.html',
-    title: 'Contact | Kingdom Missions International',
+    title: 'Contact | Kingdom Missions International Overseer & His Successors A Corporation Sole',
     description: 'Use KMI Connect for general questions, partnerships, volunteering, education, giving, and resource guidance.',
     image: '/assets/media/fellowship-community-meal.webp',
     schemaType: 'WebPage',
@@ -154,7 +154,7 @@ const seoPages = {
   brochure: {
     path: '/brochure.html',
     title: 'KMI Ministry Brochure | Coming Soon',
-    description: 'The Kingdom Missions International ministry brochure is being prepared.',
+    description: 'The Kingdom Missions International Overseer & His Successors A Corporation Sole ministry brochure is being prepared.',
     image: '/assets/media/home-hero-international-missions.webp',
     schemaType: 'WebPage',
     index: false
@@ -162,7 +162,7 @@ const seoPages = {
   plans: {
     path: '/plans.html',
     title: 'KMI Website Support Plans',
-    description: 'Private website support and CRM planning information for Kingdom Missions International.',
+    description: 'Private website support and CRM planning information for Kingdom Missions International Overseer & His Successors A Corporation Sole.',
     image: '/assets/media/home-hero-international-missions.webp',
     schemaType: 'WebPage',
     index: false,
@@ -171,7 +171,7 @@ const seoPages = {
   timeline: {
     path: '/timeline.html',
     title: 'KMI Website Project Timeline',
-    description: 'Private project timeline information for the Kingdom Missions International website.',
+    description: 'Private project timeline information for the Kingdom Missions International Overseer & His Successors A Corporation Sole website.',
     image: '/assets/media/home-hero-international-missions.webp',
     schemaType: 'WebPage',
     index: false,
@@ -180,7 +180,7 @@ const seoPages = {
   crm: {
     path: '/crm.html',
     title: 'KMI CRM Dashboard',
-    description: 'Private CRM dashboard prototype for Kingdom Missions International.',
+    description: 'Private CRM dashboard prototype for Kingdom Missions International Overseer & His Successors A Corporation Sole.',
     image: '/assets/media/home-hero-international-missions.webp',
     schemaType: 'WebPage',
     index: false,
@@ -191,7 +191,7 @@ const seoPages = {
 const seo = seoPages[page] || {
   path: window.location.pathname.replace('/KMI', '') || '/',
   title: document.title || organizationName,
-  description: document.querySelector('meta[name="description"]')?.content || 'Kingdom Missions International.',
+  description: document.querySelector('meta[name="description"]')?.content || 'Kingdom Missions International Overseer & His Successors A Corporation Sole.',
   image: '/assets/media/home-hero-international-missions.webp',
   schemaType: 'WebPage',
   index: false
