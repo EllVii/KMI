@@ -275,7 +275,7 @@ if (seo.index) {
         alternateName: 'KMI',
         url: `${siteUrl}/`,
         email: organizationEmail,
-        logo: { '@type': 'ImageObject', url: `${siteUrl}/assets/logo.jpg` },
+        logo: { '@type': 'ImageObject', url: `${siteUrl}/assets/kmi-corporate-logo.svg` },
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Las Vegas',
@@ -493,3 +493,6 @@ document.querySelectorAll('img[data-fallback-src]').forEach((img) => {
     img.src = fallback;
   }, { once: true });
 });
+
+// Use the full corporate lockup on every shared website header; retain compact launcher icons.
+document.querySelectorAll('.brand img[src*="assets/logo.jpg"]').forEach(img => { img.src = 'assets/kmi-corporate-logo.svg'; });
