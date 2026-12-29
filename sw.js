@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kmi-public-v7';
+const CACHE_NAME = 'kmi-public-v8';
 const CORE = [
   './',
   './index.html',
@@ -17,6 +17,7 @@ const CORE = [
   './assets/app.js',
   './assets/chatbot.js',
   './assets/logo.jpg?v=clean2',
+  './assets/kmi-corporate-logo.svg',
   './assets/kmi-favicon.webp'
 ];
 
