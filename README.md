@@ -1,6 +1,6 @@
-# Kingdom Missions International Website
+# Kingdom Missions International Overseer & His Successors A Corporation Sole Website
 
-Production-oriented public website and PWA foundation for Kingdom Missions International (KMI), a Las Vegas-based Christian ministry.
+Production-oriented public website and PWA foundation for Kingdom Missions International Overseer & His Successors A Corporation Sole (KMI), a Las Vegas-based Christian ministry.
 
 ## Public experience
 
