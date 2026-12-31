@@ -59,3 +59,50 @@ test('Safe Haven of Hope public campaign target agrees with the verified Zeffy g
   assert.match(give, /Fundraising goal: <strong>\$250,000<\/strong>/);
   for (const html of [home, faq, give]) assert.doesNotMatch(html, /\$1 million|\$1,000,000/);
 });
+
+const resources = read('resources.html');
+const give = read('give.html');
+const community = 'https://www.zeffy.com/donation-form/0ed218eb-c268-4288-b3e4-49dc40e6405f';
+const expected = new Map([
+  ['Housing', { fund: 'International Housing', url: 'https://www.zeffy.com/donation-form/d3b63f89-4fbb-45f3-bf50-d0e9be1a7360' }],
+  ['Food Distribution', { fund: 'Food Distribution', url: 'https://www.zeffy.com/donation-form/55d80795-f89d-4b2b-b7d7-6087583fde41' }],
+  ['Scholarship Association', { fund: 'Scholarship Association', url: 'https://www.zeffy.com/donation-form/ec616bca-2577-4790-8b6d-9e3bdaf7670b' }],
+  ['Life Coaching', { fund: 'Life Coaching', url: 'https://www.zeffy.com/donation-form/20aaa61c-9caa-46cc-85e2-439fe900b854' }],
+  ['Biblical Counseling', { fund: 'Biblical Counseling', url: 'https://www.zeffy.com/donation-form/c2cd42b8-3ad5-43f6-94ea-8b0d29ef926a' }],
+  ['Resource Guidance', { fund: 'Resource Guidance', url: 'https://www.zeffy.com/donation-form/2f7fadb9-c642-4598-901f-816db46703d3' }]
+]);
+
+test('Each whole resource card opens its own Zeffy donation form', () => {
+  const cards = [...resources.matchAll(/<a\b([^>]*\bministry-giving-card\b[^>]*)>([\s\S]*?)<\/a>/g)];
+  assert.equal(cards.length, expected.size);
+  const destinations = new Set();
+  for (const [, attrs, inner] of cards) {
+    const name = inner.match(/<h3[^>]*>([^<]+)<\/h3>/)?.[1];
+    const program = expected.get(name);
+    assert.ok(program, name);
+    const href = attrs.match(/href="([^"]+)"/)?.[1];
+    assert.equal(href, program.url, name);
+    assert.notEqual(href, community);
+    destinations.add(href);
+    assert.ok(inner.includes('Support ' + program.fund + '<'), name);
+    assert.match(inner, /<p\b/);
+    assert.doesNotMatch(inner, /<(?:a|button|input)\b/);
+    assert.match(attrs, /aria-labelledby=/);
+    assert.match(attrs, /aria-describedby=/);
+  }
+  assert.equal(destinations.size, expected.size);
+  assert.match(resources, /choose General Fund/);
+  assert.doesNotMatch(resources, /a-safe-haven-of-hope|give\.html#give-online/);
+});
+
+test('Requests for help and the public housing campaign stay separate from resource gifts', () => {
+  assert.match(resources, /href="https:\/\/app\.kingdommissions\.international\/">Start a Resource Request<\/a>/);
+  assert.match(resources, /id="support-programs"/);
+  assert.match(give, /href="resources\.html#support-programs"/);
+  const general = give.match(/<section[^>]*id="give-online"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  const housing = give.match(/<section[^>]*id="give-zeffy"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(general.includes(community));
+  assert.doesNotMatch(general, /a-safe-haven-of-hope|\$250,000/);
+  assert.match(housing, /a-safe-haven-of-hope-housing-for-seniors-and-homeless-veterans/);
+  assert.ok(!housing.includes(community));
+});
