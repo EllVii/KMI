@@ -47,3 +47,60 @@ test('retired Zelle checkout is absent but historical receipt assistance remains
  test('runtime metadata uses the same canonical origin as migrated HTML',()=>{const js=read('assets/app.js');assert.match(js,/const siteUrl = 'https:\/\/kingdommissions\.international';/);assert.doesNotMatch(js,/const siteUrl = 'https:\/\/kingdommissionsglobal\.org';/);});
 
  test('deployment excludes development tests and build source',()=>{const ignore=read('.assetsignore').split(/\r?\n/);for(const name of ['.github','src','functions','tests/'])assert.ok(ignore.includes(name),name);});
+
+
+test('Safe Haven of Hope public campaign target agrees with the verified Zeffy goal', () => {
+  const home = read('index.html');
+  const faq = read('faq.html');
+  const give = read('give.html');
+  assert.match(home, /KMI is raising \$250,000 toward/);
+  assert.match(home, /Fundraising goal: \$250,000/);
+  assert.match(faq, /\$250,000 fundraising campaign/);
+  assert.match(give, /Fundraising goal: <strong>\$250,000<\/strong>/);
+  for (const html of [home, faq, give]) assert.doesNotMatch(html, /\$1 million|\$1,000,000/);
+});
+
+const resources = read('resources.html');
+const give = read('give.html');
+const community = 'https://www.zeffy.com/donation-form/0ed218eb-c268-4288-b3e4-49dc40e6405f';
+const expected = new Map([
+  ['Housing', 'International Housing'],
+  ['Food Distribution', 'Food Distribution'],
+  ['Scholarship Association', 'Scholarship Association'],
+  ['Life Coaching', 'Life Coaching'],
+  ['Biblical Counseling', 'Biblical Counseling'],
+  ['Resource Guidance', 'Resource Guidance']
+]);
+
+test('Each resource card names the matching Zeffy fund and tracks only the source', () => {
+  const cards = [...resources.matchAll(/<a\b([^>]*\bministry-giving-card\b[^>]*)>([\s\S]*?)<\/a>/g)];
+  assert.equal(cards.length, expected.size);
+  const seen = new Set();
+  for (const [, attrs, inner] of cards) {
+    const name = inner.match(/<h3[^>]*>([^<]+)<\/h3>/)?.[1];
+    const fund = expected.get(name);
+    assert.ok(fund && !seen.has(name), name);
+    seen.add(name);
+    assert.ok(inner.includes('Choose ' + fund + '<'), name);
+    assert.doesNotMatch(inner, /<(?:a|button|input)\b/);
+    const href = attrs.match(/href="([^"]+)"/)?.[1];
+    // The required designation on Zeffy determines the allocation, independent of UTM.
+    assert.equal(href, community + '?utm_source=resources-' + fund.toLowerCase().replaceAll(' ', '-'));
+    assert.match(attrs, /aria-labelledby=/);
+  }
+  assert.match(resources, /Zeffy’s fund menu/);
+  assert.match(resources, /General Fund/);
+  assert.doesNotMatch(resources, /a-safe-haven-of-hope|give\.html#give-online/);
+});
+
+test('Requests for help and the public housing campaign stay separate from resource gifts', () => {
+  assert.match(resources, /href="https:\/\/app\.kingdommissions\.international\/">Start a Resource Request<\/a>/);
+  assert.match(resources, /id="support-programs"/);
+  assert.match(give, /href="resources\.html#support-programs"/);
+  const general = give.match(/<section[^>]*id="give-online"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  const housing = give.match(/<section[^>]*id="give-zeffy"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(general.includes(community));
+  assert.doesNotMatch(general, /a-safe-haven-of-hope|\$250,000/);
+  assert.match(housing, /a-safe-haven-of-hope-housing-for-seniors-and-homeless-veterans/);
+  assert.ok(!housing.includes(community));
+});

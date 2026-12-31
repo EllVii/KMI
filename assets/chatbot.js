@@ -2,7 +2,7 @@
   if (window.__kmiSupportAssistantLoaded) return;
   window.__kmiSupportAssistantLoaded = true;
 
-  const email = 'info@KingdomMissionsGlobal.org';
+  const email = 'info@kingdommissions.international';
   const topics = {
     resources: {
       label: 'Get help or find resources',
@@ -48,7 +48,7 @@
     },
     about: {
       label: 'Learn about KMI',
-      response: 'Kingdom Missions International is a faith-centered ministry based in Las Vegas, serving communities through resources, education, outreach, referrals, volunteer opportunities, partnerships, and mission support.',
+      response: 'Kingdom Missions International Overseer & His Successors A Corporation Sole is a faith-centered ministry based in Las Vegas, serving communities through resources, education, outreach, referrals, volunteer opportunities, partnerships, and mission support.',
       href: 'about.html',
       action: 'About KMI'
     }
@@ -83,7 +83,7 @@
       <button class="kmi-chat-close" type="button" aria-label="Close KMI Support Assistant">×</button>
     </div>
     <div class="kmi-chat-body">
-      <div class="kmi-chat-msg bot">Welcome to Kingdom Missions International. What would you like help with?</div>
+      <div class="kmi-chat-msg bot">Welcome to Kingdom Missions International Overseer & His Successors A Corporation Sole. What would you like help with?</div>
       <div class="kmi-chat-actions">
         ${Object.entries(topics).map(([key, topic]) => `<button type="button" data-topic="${key}">${topic.label}</button>`).join('')}
       </div>
