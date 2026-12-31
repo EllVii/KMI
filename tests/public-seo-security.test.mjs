@@ -64,32 +64,34 @@ const resources = read('resources.html');
 const give = read('give.html');
 const community = 'https://www.zeffy.com/donation-form/0ed218eb-c268-4288-b3e4-49dc40e6405f';
 const expected = new Map([
-  ['Housing', 'International Housing'],
-  ['Food Distribution', 'Food Distribution'],
-  ['Scholarship Association', 'Scholarship Association'],
-  ['Life Coaching', 'Life Coaching'],
-  ['Biblical Counseling', 'Biblical Counseling'],
-  ['Resource Guidance', 'Resource Guidance']
+  ['Housing', { fund: 'International Housing', url: 'https://www.zeffy.com/donation-form/d3b63f89-4fbb-45f3-bf50-d0e9be1a7360' }],
+  ['Food Distribution', { fund: 'Food Distribution', url: 'https://www.zeffy.com/donation-form/55d80795-f89d-4b2b-b7d7-6087583fde41' }],
+  ['Scholarship Association', { fund: 'Scholarship Association', url: 'https://www.zeffy.com/donation-form/ec616bca-2577-4790-8b6d-9e3bdaf7670b' }],
+  ['Life Coaching', { fund: 'Life Coaching', url: 'https://www.zeffy.com/donation-form/20aaa61c-9caa-46cc-85e2-439fe900b854' }],
+  ['Biblical Counseling', { fund: 'Biblical Counseling', url: 'https://www.zeffy.com/donation-form/c2cd42b8-3ad5-43f6-94ea-8b0d29ef926a' }],
+  ['Resource Guidance', { fund: 'Resource Guidance', url: 'https://www.zeffy.com/donation-form/2f7fadb9-c642-4598-901f-816db46703d3' }]
 ]);
 
-test('Each resource card names the matching Zeffy fund and tracks only the source', () => {
+test('Each whole resource card opens its own Zeffy donation form', () => {
   const cards = [...resources.matchAll(/<a\b([^>]*\bministry-giving-card\b[^>]*)>([\s\S]*?)<\/a>/g)];
   assert.equal(cards.length, expected.size);
-  const seen = new Set();
+  const destinations = new Set();
   for (const [, attrs, inner] of cards) {
     const name = inner.match(/<h3[^>]*>([^<]+)<\/h3>/)?.[1];
-    const fund = expected.get(name);
-    assert.ok(fund && !seen.has(name), name);
-    seen.add(name);
-    assert.ok(inner.includes('Choose ' + fund + '<'), name);
-    assert.doesNotMatch(inner, /<(?:a|button|input)\b/);
+    const program = expected.get(name);
+    assert.ok(program, name);
     const href = attrs.match(/href="([^"]+)"/)?.[1];
-    // The required designation on Zeffy determines the allocation, independent of UTM.
-    assert.equal(href, community + '?utm_source=resources-' + fund.toLowerCase().replaceAll(' ', '-'));
+    assert.equal(href, program.url, name);
+    assert.notEqual(href, community);
+    destinations.add(href);
+    assert.ok(inner.includes('Support ' + program.fund + '<'), name);
+    assert.match(inner, /<p\b/);
+    assert.doesNotMatch(inner, /<(?:a|button|input)\b/);
     assert.match(attrs, /aria-labelledby=/);
+    assert.match(attrs, /aria-describedby=/);
   }
-  assert.match(resources, /Zeffy’s fund menu/);
-  assert.match(resources, /General Fund/);
+  assert.equal(destinations.size, expected.size);
+  assert.match(resources, /choose General Fund/);
   assert.doesNotMatch(resources, /a-safe-haven-of-hope|give\.html#give-online/);
 });
 
